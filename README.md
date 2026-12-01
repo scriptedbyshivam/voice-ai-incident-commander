@@ -1,10 +1,10 @@
 # AI Incident Commander
 
-**A real-time, AI-assisted incident bridge that turns live voice conversations into a structured, evidence-auditable command picture.**
+**A real-time, AI-assisted voice bridge that turns live conversations into a clear, evidence-backed command picture.**
 
-The AI Incident Commander joins your operational voice channel on **Agora**, listens to the live conversation, and continuously extracts the signal that matters — confirmed facts, competing hypotheses, field decisions, action items, conflicts and open questions — into a live, human-in-the-loop command dashboard. It keeps humans in charge: the AI organizes evidence, surfaces disagreement, and flags critical decisions, but it never declares a root cause and never executes a destructive action without explicit authorization.
+The AI Incident Commander joins your voice channel on **Agora**, listens to the conversation, and pulls out what matters — facts, ideas, decisions, action items, disagreements, and open questions — into a live dashboard. Humans stay in charge: the AI organizes evidence, shows disagreements, and flags big decisions, but it never decides the root cause and never runs a destructive action without a person saying yes.
 
-Built for **Agora EchoSphere 2026**, this prototype is fully functional end-to-end: real-time voice rooms, conversational-AI voice agent, live typed and spoken transcription, structured incident state, SLA-aware metrics, and automated post-mortems.
+Built for **Agora EchoSphere 2026**, this prototype works end-to-end: live voice rooms, an AI voice agent, live transcription, structured incident state, SLA metrics, and automatic post-mortems.
 
 ---
 
@@ -13,7 +13,7 @@ Built for **Agora EchoSphere 2026**, this prototype is fully functional end-to-e
 - [Problem Statement](#problem-statement)
 - [Proposed Solution](#proposed-solution)
 - [Key Features](#key-features)
-- [Planned Utilization of Agora Technologies](#planned-utilization-of-agora-technologies)
+- [Planned Use of Agora Technologies](#planned-use-of-agora-technologies)
 - [Expected Impact](#expected-impact)
 - [Technical Architecture](#technical-architecture)
 - [Demo & Screenshots](#demo--screenshots)
@@ -31,32 +31,32 @@ Built for **Agora EchoSphere 2026**, this prototype is fully functional end-to-e
 
 ## Problem Statement
 
-During an active incident, responders coordinate over real-time voice channels. Critical information is scattered: facts are stated and retracted, hypotheses compete, decisions are made in seconds, and action items are shouted into the air. The result is:
+During an incident, teams talk over live voice channels. Important information gets scattered:
 
-- **Information loss** — no reliable record of what was said, decided, or promised.
-- **Conflicting narratives** — different responders leave a call with different mental models of the same incident.
-- **Slow triage** — key facts are buried in a wall of talk; MTTA/recovery goals slip.
-- **Low accountability** — action items lack owners, deadlines, and follow-through.
-- **Post-incident drift** — the post-mortem is reconstructed from memory, not from evidence.
+- **Information loss** — no good record of what was said, decided, or promised.
+- **Conflicting stories** — different people leave the call with different ideas of what happened.
+- **Slow triage** — key facts are buried in a long conversation; response goals slip.
+- **Low accountability** — action items have no owners, deadlines, or follow-up.
+- **Post-incident drift** — the post-mortem is built from memory, not evidence.
 
-Bridge teams need someone to *listen to the entire channel*, continuously organize what is known, and keep every human accountable — without ever overriding their judgment.
+Teams need someone to *listen to the whole channel*, keep track of what is known, and hold everyone accountable — without overriding their judgment.
 
 ## Proposed Solution
 
 **AI Incident Commander** is an AI co-commander that lives inside the live voice room:
 
-1. **It joins the call.** An Agora-powered, conversational-AI voice agent (and a browser-level AI speaker) attends the incident bridge alongside the team.
-2. **It listens everywhere.** Live transcription (browser Web Speech by default, or a pluggable streaming STT server) captures every spoken word; the typed chat channel and the AI agent's own dialogue are also ingested.
+1. **It joins the call.** An Agora-powered, conversational AI voice agent (and a browser-level AI speaker) attends the incident bridge with the team.
+2. **It listens everywhere.** Live transcription (browser Web Speech by default, or a pluggable streaming STT server) captures every spoken word. The typed chat channel and the AI agent's own dialogue are also recorded.
 3. **It structures the bridge.** An LLM-driven state engine continuously extracts **facts**, **hypotheses**, **decisions**, **action items**, **conflicts**, and **open questions** into a shared, real-time command picture.
 4. **It speaks back.** The AI summarizes progress, raises conflicts, asks clarifying questions, and reminds owners of due actions — using the same voice channel humans are already in.
-5. **It protects operations.** The AI surfaces disagreement instead of picking a winner, requires human approval before any *critical* action executes, and logs every inference and edit to an immutable audit trail.
-6. **It writes the history.** An SLA-aware metrics engine and automated post-mortem generator turn the conversation into a timestamped, evidence-backed incident timeline and a shareable Markdown/JSON report — instantly, after the call ends.
+5. **It protects operations.** The AI surfaces disagreement instead of picking a winner, requires human approval before any *critical* action runs, and logs every inference and edit to an immutable audit trail.
+6. **It writes the history.** An SLA-aware metrics engine and automatic post-mortem generator turn the conversation into a timestamped, evidence-backed incident timeline and a shareable Markdown/JSON report — instantly, after the call ends.
 
 ## Key Features
 
 ### Real-Time Voice Bridge (Agora RTC)
 - Live voice rooms with dynamic audio waveform visualizers and full participant grid.
-- Mic mute/unmute, hand-raise, participant presence — and **separate mute/unmute control for the AI's voice**.
+- Mic mute/unmute, hand-raise, participant presence — and separate mute/unmute control for the AI's voice.
 - Local track publishing and remote track subscription with automatic participant lifecycle handling.
 - Resilient sandbox-simulation fallback so the demo flows even without network credentials.
 
@@ -84,13 +84,13 @@ Bridge teams need someone to *listen to the entire channel*, continuously organi
 - **Human in the loop** — critical/destructive actions are classified by the AI but require explicit commander authorization before execution, with a full approval workflow.
 
 ### Observability, SLA & Post-Mortem
-- SLA/health metrics: triage velocity, MTTA, risk scoring (`src/lib/metrics.ts`, SLA monitor).
-- Number-label/uncertainty tracking with explanations (`uncertainty` engine).
-- Audit log + immutable timeline (`auditLog`, `incidentTimelineEngine`, `eventHub`).
+- SLA/health metrics: triage velocity, MTTA, risk scoring.
+- Number-label/uncertainty tracking with explanations.
+- Audit log + immutable timeline.
 - Automated **post-mortem** generation and **export** to Markdown and JSON.
 - Notifications (voice/text) and optional Slack/Jira/PagerDuty integration interfaces.
 
-## Planned Utilization of Agora Technologies
+## Planned Use of Agora Technologies
 
 | Agora technology | How AI Incident Commander uses it |
 |---|---|
@@ -114,19 +114,19 @@ Bridge teams need someone to *listen to the entire channel*, continuously organi
 
 ```
   Voice channel (Agora RTC) + Typed chat
-                 │
-                 ▼
+                  │
+                  ▼
  Live Transcript streams ───────────────▶ Optional streaming STT server
-                 │                             (WebSocket, browser Web Speech fallback)
-                 ▼
+                  │                             (WebSocket, browser Web Speech fallback)
+                  ▼
  AI Incident State Engine ───────────────▶ LLM layer (Groq / Gemini / OpenAI-compatible)
-  facts · hypotheses · decisions ·            ·
-  actions · conflicts · open questions        ▼
-                 │                    Structured, validated JSON (Zod)
-                 ▼
+   facts · hypotheses · decisions ·            ·
+   actions · conflicts · open questions        ▼
+                  │                    Structured, validated JSON (Zod)
+                  ▼
  Command Center (Next.js) ────▶ PostgreSQL (Prisma) ---- Agora Conversational AI agent
-  live timeline · action board ·            │                 (speaks in the room)
-  approvals · SLA metrics                   ▼
+   live timeline · action board ·            │                 (speaks in the room)
+   approvals · SLA metrics                   ▼
                                     Auto post-mortem (Markdown / JSON)
 ```
 
@@ -183,7 +183,7 @@ src/
 ├── server/                 # Standalone WebSocket transcription server
 ├── types/                  # Shared typings for incident state + realtime events
 ├── auth.ts                 # NextAuth v5 configuration (proxy-protected)
-├── proxy.ts                # Route protection middleware
+└── proxy.ts                # Route protection middleware
 docs/
 ├── ARCHITECTURE.md         # Architecture + pipeline diagrams
 ├── USER_GUIDE.md           # Product walkthrough
